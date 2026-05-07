@@ -1,0 +1,253 @@
+{
+  "canvas_name": "SALDOYA UGC Production Pipeline",
+  "version": "1.0",
+  "description": "Full node-by-node workflow for producing one UGC ad inside TapNow canvas. Recreate each node as a block. Connect them in order. Each node has defined inputs, a tool/action, and a defined output that feeds the next node.",
+
+  "nodes": [
+    {
+      "id": "node_01",
+      "label": "IDEA INPUT",
+      "type": "input",
+      "color": "#1A1A2E",
+      "position": "column_1",
+      "description": "Define the creative parameters before anything else is generated.",
+      "fields": {
+        "ad_angle": "SELECT: [core offer / process / infoproductores / agencies / social proof]",
+        "funnel_stage": "SELECT: [cold / warm / retargeting]",
+        "actor": "SELECT: [Matías (actor_001) / Valentina (actor_002) / auto-select]",
+        "duration_target": "NUMBER: target seconds (default 15)",
+        "platform": "SELECT: [Reels 9:16 / Feed 4:5 / Feed 1:1]",
+        "hook_style": "SELECT: [pain point / pattern interrupt / question / statement]",
+        "objection_to_handle": "TEXT: optional — leave blank if not applicable",
+        "notes": "TEXT: any special instructions"
+      },
+      "output_to": "node_02",
+      "output_label": "Brief Package"
+    },
+
+    {
+      "id": "node_02",
+      "label": "AD ANGLE + HOOK SELECTOR",
+      "type": "process",
+      "color": "#16213E",
+      "position": "column_2",
+      "description": "Pull the correct hook from the Hooks Library based on inputs from node_01. Select the primary message for this ad.",
+      "action": "Claude: generate 3 hook options from CLAUDE.md Hooks Library matching [funnel_stage] + [ad_angle]. User selects 1.",
+      "inputs_from": "node_01 → Brief Package",
+      "fields": {
+        "hook_option_1": "TEXT: generated hook A",
+        "hook_option_2": "TEXT: generated hook B",
+        "hook_option_3": "TEXT: generated hook C",
+        "selected_hook": "TEXT: user selects or writes custom"
+      },
+      "output_to": "node_03",
+      "output_label": "Selected Hook + Ad Angle"
+    },
+
+    {
+      "id": "node_03",
+      "label": "SCRIPT BUILDER",
+      "type": "process",
+      "color": "#0F3460",
+      "position": "column_3",
+      "description": "Generate the full UGC script in Argentine Spanish. 4 beats: hook / problem / solution / CTA.",
+      "action": "Claude: generate full script using ugc-creator skill. Input: selected_hook + ad_angle + funnel_stage + actor + duration_target.",
+      "inputs_from": "node_02 → Selected Hook + Ad Angle",
+      "script_structure": {
+        "beat_1_hook": "0–3 sec | scroll-stop line | matches selected_hook",
+        "beat_2_problem": "3–8 sec | pain point articulation | directo, argentino",
+        "beat_3_solution": "8–14 sec | SALDOYA mechanism | operational framing, no ROI claims",
+        "beat_4_cta": "14–18 sec | conversational close | low pressure, specific qualifier"
+      },
+      "compliance_check": "Before output: verify no ROI claims, no 'inversión', no returns promises.",
+      "output_to": ["node_04", "node_07"],
+      "output_label": "Full Script (4 beats)"
+    },
+
+    {
+      "id": "node_04",
+      "label": "SHOT BREAKDOWN",
+      "type": "process",
+      "color": "#533483",
+      "position": "column_4",
+      "description": "Map each script beat to a shot type. Define framing, movement, environment, and actor action for every shot.",
+      "action": "Claude: generate shot breakdown from ugc-creator skill. Select shot types from the 7 UGC shot types. Match duration_target to shot count from Duration Calibration table.",
+      "inputs_from": "node_03 → Full Script",
+      "duration_calibration": {
+        "10_sec": "3 shots",
+        "15_sec": "4 shots",
+        "20_sec": "5–6 shots",
+        "30_sec": "7–9 shots"
+      },
+      "shot_block_fields": {
+        "shot_number": "N",
+        "shot_type": "from 7 UGC shot types",
+        "script_line": "exact dialogue for this shot",
+        "duration_seconds": "number",
+        "framing": "description",
+        "camera_movement": "static / push_in / pan / drift",
+        "environment": "specific room + light + background",
+        "actor_action": "physical behavior description",
+        "on_screen_text": "CapCut overlay text"
+      },
+      "output_to": "node_05",
+      "output_label": "Shot Breakdown (N blocks)"
+    },
+
+    {
+      "id": "node_05",
+      "label": "VISUAL PROMPT GENERATOR",
+      "type": "process",
+      "color": "#E94560",
+      "position": "column_5",
+      "description": "Generate all visual prompts. One NanoBanana image prompt per shot (for reference frame). One Kling video prompt per shot (for generation). Both use the 6-layer system.",
+      "action": "Claude: for each shot block from node_04, generate full 6-layer Kling prompt + NanoBanana image prompt using formulas from prompt-formulas.md.",
+      "inputs_from": "node_04 → Shot Breakdown",
+      "sub_nodes": [
+        {
+          "id": "node_05a",
+          "label": "NANOBАНАНА IMAGE PROMPTS",
+          "type": "sub-process",
+          "description": "Generate one static image prompt per shot. Used as reference frame for Kling image-to-video.",
+          "tool": "NanoBanana PRO",
+          "formula_source": "references/prompt-formulas.md → NanoBanana Formula",
+          "output": "N image prompts (one per shot)"
+        },
+        {
+          "id": "node_05b",
+          "label": "KLING 3.0 VIDEO PROMPTS",
+          "type": "sub-process",
+          "description": "Generate one 6-layer Kling prompt per shot with fal.ai parameters.",
+          "tool": "Kling 3.0 via fal.ai",
+          "formula_source": "references/prompt-formulas.md → Kling Formula",
+          "output": "N Kling prompts + fal.ai parameters (one per shot)"
+        }
+      ],
+      "output_to": "node_06",
+      "output_label": "All Visual Prompts (NanoBanana + Kling)"
+    },
+
+    {
+      "id": "node_06",
+      "label": "VIDEO GENERATION QUEUE",
+      "type": "output",
+      "color": "#C84B31",
+      "position": "column_6",
+      "description": "Submit prompts to generation tools. Track output files. Link generated clips to shot numbers.",
+      "action": "Human: submit each Kling prompt to fal.ai. Download generated clips. Label by shot number.",
+      "workflow": [
+        "1. Submit Shot 1 NanoBanana prompt → download reference image",
+        "2. Submit Shot 1 to fal.ai (image-to-video) with reference image + Kling prompt → download clip",
+        "3. Repeat for all shots",
+        "4. Label all clips: [ADTITLE]_shot[N]_v1.mp4",
+        "5. Review: run consistency checklist from realism-engine.json"
+      ],
+      "output_to": "node_08",
+      "output_label": "Generated Video Clips (labeled)"
+    },
+
+    {
+      "id": "node_07",
+      "label": "VOICEOVER GENERATOR",
+      "type": "process",
+      "color": "#2C5F2E",
+      "position": "column_5_parallel",
+      "description": "Generate ElevenLabs voiceover script from the full script. Runs in parallel with node_05.",
+      "action": "Claude: format full script for ElevenLabs using output-templates.md → ElevenLabs Format. Add [pause], CAPS emphasis, breath marks.",
+      "inputs_from": "node_03 → Full Script",
+      "tool": "ElevenLabs",
+      "voice_settings": {
+        "style": "conversational, not robotic",
+        "pace": "natural Argentine cadence — slightly faster than neutral Spanish",
+        "emphasis_rule": "one CAPS word per sentence maximum",
+        "pause_rule": "[pause] at every period, [long pause] at beat transitions"
+      },
+      "output_to": "node_08",
+      "output_label": "ElevenLabs Script + Audio File"
+    },
+
+    {
+      "id": "node_08",
+      "label": "CAPCUT EDIT STRUCTURE",
+      "type": "process",
+      "color": "#1B4332",
+      "position": "column_7",
+      "description": "Assemble all clips + voiceover into CapCut following the edit structure template.",
+      "action": "Human: follow CapCut edit structure from output-templates.md. Import clips in shot order. Sync to voiceover. Add on-screen text from shot breakdown.",
+      "inputs_from": ["node_06 → Generated Clips", "node_07 → Audio File"],
+      "edit_sequence": [
+        "1. Import all clips into CapCut timeline in shot order",
+        "2. Import ElevenLabs audio — lay on timeline",
+        "3. Trim each clip to exact shot duration from shot breakdown",
+        "4. Sync: align dialogue start to audio",
+        "5. Add on-screen text per shot (from shot breakdown on_screen_text field)",
+        "6. Apply color grade: slightly desaturated, warm, natural — NOT cinematic",
+        "7. Add ambient sound layer (light room noise, no music unless specified)",
+        "8. Export: 1080x1920, H.264, 30fps, 9:16"
+      ],
+      "output_to": "node_09",
+      "output_label": "Assembled Draft (CapCut project + export)"
+    },
+
+    {
+      "id": "node_09",
+      "label": "COPY PACKAGE",
+      "type": "process",
+      "color": "#1A3A4A",
+      "position": "column_8",
+      "description": "Generate all Meta ad copy fields from the script and brief.",
+      "action": "Claude: generate Meta copy package using output-templates.md → Meta Copy Format.",
+      "inputs_from": "node_03 → Full Script",
+      "fields": {
+        "primary_text": "Hook line + 2-3 lines body + CTA (first line visible before 'ver más')",
+        "headline": "max 40 characters — direct, benefit-focused",
+        "description": "max 30 characters — secondary support message",
+        "cta_button": "SELECT: [Más información / Enviar mensaje / Registrarse]"
+      },
+      "output_to": "node_10",
+      "output_label": "Meta Copy Package"
+    },
+
+    {
+      "id": "node_10",
+      "label": "REVIEW + EXPORT",
+      "type": "output",
+      "color": "#0D0D0D",
+      "position": "column_9",
+      "description": "Final review against all checklists. Export production package.",
+      "review_checklist": [
+        "[ ] Video plays correctly — no generation artifacts that break identity",
+        "[ ] Actor face consistent across all shots (run consistency checklist)",
+        "[ ] Voiceover synced — no lips visible that contradict audio",
+        "[ ] On-screen text within 80% safe zone",
+        "[ ] No ROI claims, no investment language in any text or audio",
+        "[ ] Caption first line is the hook",
+        "[ ] Headline under 40 chars",
+        "[ ] Export spec: 1080x1920, H.264, 30fps, under 30MB for Reels"
+      ],
+      "export_package": [
+        "[ADTITLE]_final.mp4",
+        "[ADTITLE]_meta_copy.txt",
+        "[ADTITLE]_kling_prompts.txt",
+        "[ADTITLE]_consistency_log.txt"
+      ],
+      "output_to": "END",
+      "output_label": "Production Package — Ready to Upload"
+    }
+  ],
+
+  "connection_map": {
+    "linear_flow": "node_01 → node_02 → node_03 → node_04 → node_05 → node_06 → node_08 → node_09 → node_10",
+    "parallel_branch": "node_03 → node_07 (runs simultaneously with node_05)",
+    "merge_point": "node_08 (receives from node_06 AND node_07)"
+  },
+
+  "canvas_layout_instructions": {
+    "columns": "Place nodes left to right in column order",
+    "parallel_nodes": "node_05 and node_07 sit on the same column (column_5), stacked vertically",
+    "color_coding": "Each node background uses its defined color for visual navigation",
+    "label_style": "ALL CAPS node labels, bold font",
+    "connection_arrows": "Solid lines for linear connections, dashed lines for parallel branches",
+    "notes_panel": "Attach this JSON as a canvas note for reference"
+  }
+}

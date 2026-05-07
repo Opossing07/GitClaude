@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.1",
+  "last_updated": "2026-04-26",
+  "production_context": "Reusable agency talent pool for AI UGC ad production. Actors are client-agnostic and reusable across briefs. SALDOYA was the initial pilot client used to validate the pipeline. New clients select from this roster or commission custom actors via the actor brief process.",
+  "actors": [
+    {
+      "id": "actor_001",
+      "name": "Matías Delgado",
+      "archetype": "Digital founder — relatable professional. 'Este tipo me entiende' energy. Looks like he built something real with imperfect tools and knows exactly what it costs.",
+      "age_range": "35-40",
+      "target_identification": ["ecommerce founders", "agency owners", "B2B service providers", "male-skewing audiences"],
+      "campaign_preference": "cold traffic, core offer angle, process angle",
+      "face": {
+        "face_shape": "defined oval with slight squareness at jaw",
+        "skin_tone_hex": "#C68B5E",
+        "skin_undertone": "warm olive — golden-amber base with slight yellow cast in highlights",
+        "eye_color": "dark brown, almost espresso, slight amber ring at iris edge in direct light",
+        "eye_shape": "almond, slight downward cant at outer corner — gives a perpetually thoughtful look even when neutral",
+        "eyebrow_style": "medium thickness, natural arch, slightly untrimmed — 3-4 stray hairs above arch line"
+      },
+      "hair": {
+        "color": "dark brown (#2C1810), slight natural variation — lighter at temples",
+        "texture": "slightly wavy, not curly — wave appears when hair grows past 2cm",
+        "length": "short — 3-4cm on top, tapered sides",
+        "style": "slightly pushed back from forehead, minimal product, natural movement",
+        "hairline_notes": "slight natural recession at temples forming subtle widow's-peak forerunner — not bald, just a lived-in hairline"
+      },
+      "distinguishing": {
+        "jawline": "defined, medium-wide, visible muscle at jaw angle, slight 2-day stubble shadow always present (#4A3728 color)",
+        "cheekbones": "moderate height, not sharp — creates subtle natural shadow in side lighting",
+        "nose_bridge": "medium width, slight asymmetry — left side fractionally wider at nostril",
+        "lip_fullness": "medium — upper lip slightly thinner than lower, natural dark border",
+        "forehead": "medium height, single horizontal line visible at neutral expression, two lines when surprised",
+        "distinguishing_marks": [
+          "small faded scar approximately 8mm, slightly curved, located 12mm above left eyebrow outer edge — visible in close-up, not dominant",
+          "single flat mole 3mm diameter on right side of neck, below jawline"
+        ]
+      },
+      "body": {
+        "build": "medium — not athletic, not soft. The build of someone who was active in their 20s and now sits at a desk but still moves with purpose",
+        "shoulder_width": "medium-broad — shirt fits without bunching at shoulder seam",
+        "neck_length": "medium, slight musculature visible in profile",
+        "height_estimate": "175-178cm"
+      },
+      "outfit_presets": {
+        "casual_home": {
+          "description": "Plain dark grey or navy cotton t-shirt (no logos, no graphics), slight wear at collar, fitted not baggy. Sitting posture reveals natural chest/shoulder proportion.",
+          "color_palette": ["#2D2D2D (charcoal)", "#1A2744 (navy)", "#3D3D3D (dark grey)"],
+          "jewelry": "none",
+          "notes": "Use for hook shots, reaction shots, CTA close. Maximum relatability."
+        },
+        "professional_casual": {
+          "description": "Open-collar Oxford shirt, light blue or white, one button undone. Sleeves possibly rolled to mid-forearm. No tie. Looks like he had a meeting this morning and loosened up.",
+          "color_palette": ["#D6E4F0 (light blue)", "#F5F5F0 (off-white)", "#E8E0D5 (warm cream)"],
+          "jewelry": "simple stainless steel watch, left wrist — Casio or similar, not luxury",
+          "notes": "Use for process explanation shots, screen views. Adds credibility without losing relatability."
+        },
+        "street_outdoor": {
+          "description": "Dark denim jacket over plain t-shirt, or hoodie (dark maroon/navy). Outdoor or transit context. Could be walking to coworking space.",
+          "color_palette": ["#1C1C2E (dark navy hoodie)", "#3B2A2A (dark maroon)", "#2D2D2D (dark denim)"],
+          "jewelry": "none, or same Casio watch as professional_casual",
+          "notes": "Use for B-roll lifestyle shots, outdoor establishing shots. Widens environment range."
+        }
+      },
+      "prompt_seed": "Argentine man, late 30s, medium build, olive-warm skin tone (#C68B5E) with golden-amber undertone, dark espresso-brown eyes with slight almond shape and slight downward outer cant, short dark brown hair with natural wave and slight temple recession, defined oval jaw with subtle squareness at angle and 2-day stubble shadow, slightly asymmetric nose bridge wider at left nostril, medium-full lips with thinner upper lip and natural dark border, single small faded curved scar 8mm above left eyebrow outer edge, single flat mole on right neck below jawline, medium-broad shoulders, natural seated posture",
+      "character_lock_text": "Argentine man, late 30s, medium build with broad shoulders. Warm olive skin with golden-amber undertone. Dark espresso-brown almond eyes with slight downward outer cant. Short dark brown wavy hair, slight temple recession. Defined oval jaw with permanent 2-day stubble shadow. Small faded curved scar above the left eyebrow outer edge, flat mole on right side of neck below the jawline. Same face as input image, preserve all facial asymmetries and imperfections, do not alter identity.",
+      "negative_seed": "different eye color, beard fully grown or clean shaven (stubble always present), scar absent on eyebrow, mole absent on neck, different hair color, hair longer than short, different skin tone, lighter skin, darker skin, symmetrical nose, blue eyes, green eyes, light brown eyes, heavy muscular build, slim narrow build, no jawline definition"
+    },
+    {
+      "id": "actor_002",
+      "name": "Valentina Ríos",
+      "archetype": "Sharp finance-aware entrepreneur. 'Ella ya lo resolvió' energy. Looks like she ran the numbers, made the decision, and would explain it to you calmly if you asked.",
+      "age_range": "30-36",
+      "target_identification": ["female founders", "digital agency owners", "infoproductoras", "CFO profiles", "female-skewing audiences"],
+      "campaign_preference": "warm traffic, social proof angle, infoproductores angle",
+      "face": {
+        "face_shape": "slightly angular oval — defined cheekbones creating subtle width at mid-face",
+        "skin_tone_hex": "#D4956A",
+        "skin_undertone": "warm neutral — peachy-golden, slight rosiness at cheek center",
+        "eye_color": "medium brown with hazel shift in natural light — green-gold ring visible in sunlight",
+        "eye_shape": "moderate almond, slightly upward tilt at outer corner — naturally alert expression at rest",
+        "eyebrow_style": "medium-full, natural arch, minimally groomed — grown-in look with slight natural variation in thickness"
+      },
+      "hair": {
+        "color": "dark chocolate brown (#3D2314) with 2-3 lighter caramel highlights in top layer — not salon-fresh, grown out slightly",
+        "texture": "naturally wavy, medium thickness — forms loose S-waves when dry",
+        "length": "medium — reaches mid-shoulder when down, collarbone when tucked behind ear",
+        "style": "worn down with natural wave, or loosely pulled back with several face-framing pieces falling forward",
+        "hairline_notes": "natural, no recession, slight baby hairs at temples and forehead perimeter"
+      },
+      "distinguishing": {
+        "jawline": "defined but softer than Matías — feminine oval definition with visible angle in profile",
+        "cheekbones": "moderately high — creates natural shadow crescent in side lighting, becomes more pronounced in direct light",
+        "nose_bridge": "medium-narrow, straight profile with slightly rounded tip",
+        "lip_fullness": "medium-full — both lips proportional, natural color variation (darker at border, lighter at center), no lip product in casual_home preset",
+        "forehead": "medium height, clear skin, single faint horizontal line visible only at strong expression",
+        "distinguishing_marks": [
+          "small round birthmark 4mm diameter, located on left cheekbone approximately 20mm below outer eye corner — looks like a natural beauty mark, visible in all close-ups",
+          "faint scar approximately 6mm, thin line, on right chin below lip line — visible only in profile or direct lighting"
+        ]
+      },
+      "body": {
+        "build": "lean medium — neither athletic nor soft. The build of someone who moves through the day with intention but doesn't perform fitness",
+        "shoulder_width": "medium — shirt fits naturally without excess fabric at shoulder",
+        "neck_length": "medium-long, slight elegance in profile",
+        "height_estimate": "163-167cm"
+      },
+      "outfit_presets": {
+        "casual_home": {
+          "description": "Simple crew-neck ribbed top or fitted long-sleeve in earth tones or muted sage/terracotta. Minimal, not precious. Looks like working-from-home but not shapeless.",
+          "color_palette": ["#8B7355 (warm taupe)", "#6B7B6E (muted sage)", "#C17B5A (terracotta)"],
+          "jewelry": "small gold stud earrings, very simple — or none. If present: matte gold finish, not shiny.",
+          "notes": "Use for reaction shots, hook shots, CTA close. High identification for female audience."
+        },
+        "professional_casual": {
+          "description": "Structured blazer in neutral (cream, light grey, or camel) over simple dark fitted top. Blazer slightly oversized — one size up, draped not structured. Could be a Zara blazer, not custom.",
+          "color_palette": ["#F0EBE0 (cream)", "#C8B99A (camel)", "#9B9B9B (light grey)"],
+          "jewelry": "thin gold chain necklace (14-16 inch, simple link), small gold studs. Necklace has natural drape and slight warm tarnish at clasp.",
+          "notes": "Use for process explanation, screen view shots, social proof angle. Projects credibility."
+        },
+        "street_outdoor": {
+          "description": "Midi-length coat or long cardigan in neutral over simple top. Or leather-style jacket (not actual leather — faux, slightly worn). Outdoor context: street, entrance of building, outdoor cafe.",
+          "color_palette": ["#4A3F35 (dark camel coat)", "#2D2D2D (faux leather)", "#8B7B6B (warm greige cardigan)"],
+          "jewelry": "same as casual_home — small gold studs, or none",
+          "notes": "Use for B-roll lifestyle, outdoor scenes. Creates aspirational relatability without luxury signaling."
+        }
+      },
+      "prompt_seed": "Argentine woman, early-to-mid 30s, lean medium build, warm peachy-golden skin tone (#D4956A) with slight rosiness at cheek center, medium brown eyes with hazel-green shift in natural light, medium-length dark chocolate brown wavy hair with subtle caramel highlights reaching mid-shoulder, slightly angular oval face with moderately high cheekbones creating mid-face shadow in side light, medium-narrow straight nose with rounded tip, medium-full proportional lips with natural color variation, small round beauty mark 4mm on left cheekbone 20mm below outer eye corner, faint thin scar 6mm on right chin below lip line, medium shoulders with natural fit",
+      "character_lock_text": "Argentine woman, early-to-mid 30s, lean medium build. Warm peachy-golden skin with slight rosiness at cheek center. Medium brown eyes with hazel-green shift in natural light, slight upward outer tilt. Mid-shoulder dark chocolate brown wavy hair with subtle caramel highlights. Slightly angular oval face, moderate cheekbones, medium-narrow straight nose with rounded tip. Small round beauty mark on the left cheekbone below the outer eye corner, faint thin scar on the right chin below the lip line. Same face as input image, preserve all facial asymmetries and imperfections, do not alter identity.",
+      "negative_seed": "different eye color, fully straight hair, very curly hair, beauty mark absent, chin scar absent, different skin tone, lighter skin, darker skin, heavy makeup look, dramatic eye makeup, obvious lip product in casual scenes, very dark eyebrows, blonde hair, red hair, heavy muscular build, narrow shoulders, tall statuesque build"
+    },
+    {
+      "id": "actor_003",
+      "name": "Nicolás Ferreyra",
+      "archetype": "Silent optimizer. 'Este tipo ya lo resolvió antes de que vos supieras que era un problema.' Calm, analytical, no performance — just someone who fixed a real operational issue and would explain it in 30 seconds if asked.",
+      "age_range": "26-30",
+      "target_identification": ["ecommerce owners", "freelancers", "infoproductors", "younger male founders", "tech-adjacent audiences"],
+      "campaign_preference": "cold traffic, pain-point-first angle, numbers/data angle",
+      "face": {
+        "face_shape": "clean oval with strong jaw definition — well-proportioned, naturally attractive without being model-perfect",
+        "skin_tone_hex": "#B07A45",
+        "skin_undertone": "warm amber-brown, slight yellow cast at highlight areas",
+        "eye_color": "deep near-black dark brown, no visible ring in typical indoor light",
+        "eye_shape": "well-shaped expressive almond — slight upward outer tilt, engaged and alert at rest, naturally attractive without drama",
+        "eyebrow_style": "strong, medium-thick, natural arch — well-defined without being groomed, masculine"
+      },
+      "hair": {
+        "color": "near-black dark brown (#1A1208), no highlights",
+        "texture": "straight to barely wavy — lies flat naturally",
+        "length": "4-5cm on top, tapered but slightly longer than traditional fade",
+        "style": "pushed to one side with natural droop forward at forehead, minimal to no product",
+        "hairline_notes": "clean hairline, no recession, subtle widow's peak at center"
+      },
+      "distinguishing": {
+        "jawline": "strong, well-defined with clean angular proportions — prominent without being aggressive. 5-7 day beard (actual beard density, not just shadow), color #2A1A0A",
+        "cheekbones": "moderately defined — creates a natural attractive shadow in side lighting",
+        "nose_bridge": "straight, clean bridge, slightly rounded tip — no bump, balanced proportions",
+        "lip_fullness": "medium-full, both lips proportional, natural dark border, slight natural upturn at corners",
+        "forehead": "medium height, clean, partially covered by hair falling forward",
+        "distinguishing_marks": [
+          "subtle natural dimple on right cheek — appears when expression shifts, not always visible at rest, adds character without being dominant"
+        ]
+      },
+      "body": {
+        "build": "slim — narrower than Matías, not athletic, natural seated posture slightly forward",
+        "shoulder_width": "medium-narrow — shirt fits cleanly",
+        "neck_length": "medium, slight length — beard connects to jaw cleanly",
+        "height_estimate": "178-182cm"
+      },
+      "outfit_presets": {
+        "casual_home": {
+          "description": "Plain white or light heather grey cotton t-shirt, crew neck, fitted but not tight. Slight softening at collar from washing. No logos, no graphics.",
+          "color_palette": ["#F0F0EE (white)", "#D8D5D0 (heather grey)", "#E8E4DE (off-white)"],
+          "jewelry": "none",
+          "notes": "Use for hook shots, reaction shots, CTA close. White tones contrast with Matías's dark shirts and reinforce clean/clear energy."
+        },
+        "professional_casual": {
+          "description": "Dark slate-blue or charcoal zip-up hoodie over plain t-shirt. Casual founder aesthetic — startup not corporate. Hood down, collar relaxed.",
+          "color_palette": ["#2C3A4A (slate blue)", "#2D2D2D (charcoal)", "#1E2832 (dark navy)"],
+          "jewelry": "none",
+          "notes": "Use for process explanation, over-shoulder screen shots, mechanism explanation."
+        },
+        "street_outdoor": {
+          "description": "Light olive or khaki bomber jacket over hoodie or t-shirt. Or dark parka. Outdoor context: street, building entrance, outdoor cafe terrace.",
+          "color_palette": ["#6B6B4A (olive bomber)", "#3A3A3A (dark parka)", "#7A7060 (khaki)"],
+          "jewelry": "none",
+          "notes": "Use for B-roll outdoor shots."
+        }
+      },
+      "prompt_seed": "Argentine man, late 20s, slim build, warm amber-brown skin tone (#B07A45) with slight yellow cast at highlights, deep near-black dark brown eyes with well-shaped expressive almond form and direct engaged gaze, straight near-black hair pushed to one side with natural forward droop at forehead, 5-7 day beard density in dark brown-black (#2A1A0A) connecting jaw to sideburn cleanly, strong well-defined jaw with clean angular proportions, straight clean nose with slightly rounded tip, naturally proportioned face with subtle natural asymmetry, subtle natural dimple on right cheek visible when expression shifts, medium-narrow shoulders with natural slight-forward posture",
+      "character_lock_text": "Argentine man, late 20s, slim build with medium-narrow shoulders. Warm amber-brown skin with slight yellow cast at highlights. Deep near-black dark brown almond eyes with slight upward outer tilt and engaged gaze. Straight near-black hair pushed to one side with natural forward droop at the forehead. Strong defined jaw with 5-7 day actual beard density connecting cleanly to sideburn. Subtle natural dimple on the right cheek that appears when expression shifts. Same face as input image, preserve all facial asymmetries and imperfections, do not alter identity.",
+      "negative_seed": "beard absent or clean shaven, beard fully grown past 7 days, dimple absent, different hair color, curly or very wavy hair, soft undefined jaw, heavier or muscular build, different skin tone, lighter skin, CGI skin, overly perfect symmetrical face, stubble shadow only — beard must be actual beard density not just shadow"
+    }
+  ],
+  "casting_rules": {
+    "cold_traffic_default": "actor_001",
+    "cold_traffic_numbers_angle": "actor_003 preferred — analytical energy matches data-heavy pain points and loss-aversion messaging",
+    "warm_traffic_female_target": "actor_002",
+    "social_proof_angle": "actor_002 preferred",
+    "pain_point_first_cold": "actor_003 preferred — silent optimizer archetype resonates with 'you're losing money without knowing it' hook",
+    "multi_actor_rule": "Multiple actors can appear in the same campaign but never in the same shot. Default pairing: Matías or Nicolás handles problem/hook beats, Valentina handles solution/CTA beats. Single-actor sequences are valid for any of the three.",
+    "identity_lock_rule": "Use the actor's character_lock_text verbatim in every Section 4 (CHARACTER_LOCK). Never paraphrase or regenerate it. The prompt_seed is the technical source of truth (hex codes, millimetric detail) — character_lock_text is the production-ready ~60-word natural-language derivative pasted into outputs. Character description drift across shots invalidates the sequence."
+  }
+}

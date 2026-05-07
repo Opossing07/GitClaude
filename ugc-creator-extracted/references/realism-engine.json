@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.1",
+  "last_updated": "2026-04-26",
+  "description": "10 mandatory realism anchors for all UGC visual prompts. The concatenated_injection string must be appended to every Higgsfield/Seedance 2.0 video prompt, and to every NanoBanana reference-frame instruction where space allows (NanoBanana prefers <3 sentences — see prompt-formulas.md for the condensed NanoBanana variant). Individual entries allow per-shot intensity tuning, but the canonical concatenated string is never abbreviated.",
+  "anchors": [
+    {
+      "id": "anchor_01",
+      "name": "skin_pores",
+      "prompt_injection": "visible skin pores on nose bridge and forehead, enlarged slightly at nose wings, smaller at cheekbones, pore texture catches light at high points and falls into micro-shadow at low points",
+      "intensity_levels": {
+        "subtle": "faint pore texture visible only at maximum zoom",
+        "moderate": "pore texture clearly visible in medium close-up without zooming — standard for face shots",
+        "heavy": "open pores prominent, especially at nose — use for extreme close-up reaction shots only"
+      },
+      "default_intensity": "moderate",
+      "when_to_use": "Every shot where the face is visible at medium close-up or tighter. Required for hook shots and reaction shots. Reduces to subtle for B-roll where face is small in frame."
+    },
+    {
+      "id": "anchor_02",
+      "name": "stray_hairs",
+      "prompt_injection": "one or two stray hairs breaking from main hair mass — one crossing the forehead or temple, one catching light slightly separated from hairline, natural not styled",
+      "intensity_levels": {
+        "subtle": "single hair barely visible at hairline only",
+        "moderate": "one stray hair across forehead or cheek, one at hairline — standard for all face shots",
+        "heavy": "multiple stray hairs, wind-affected or post-movement — use for outdoor/active shots"
+      },
+      "default_intensity": "moderate",
+      "when_to_use": "All shots where hair is visible. Non-negotiable for hook and CTA shots. Essential for breaking the CGI-hair look diffusion video models default to without this anchor."
+    },
+    {
+      "id": "anchor_03",
+      "name": "under_eye_texture",
+      "prompt_injection": "faint blue-grey under-eye shadow texture, fine skin creasing at outer eye corner, slight warmth-to-cool transition from cheekbone to lower orbital, not dark circles — lived-in texture",
+      "intensity_levels": {
+        "subtle": "barely visible tonal shift under eye — looks like natural skin variation",
+        "moderate": "clear under-eye texture present, fine lines at corner — standard for hook and reaction shots",
+        "heavy": "pronounced under-eye warmth and texture — use for late-night or high-stress narrative context"
+      },
+      "default_intensity": "moderate",
+      "when_to_use": "All face close-ups. Specifically important for hook shots and reaction shots where face fills frame. Creates the 'real person' read that studio skin destroys."
+    },
+    {
+      "id": "anchor_04",
+      "name": "uneven_skin_tone",
+      "prompt_injection": "slight natural uneven skin tone — warmer golden patches at nose tip and cheekbone center, cooler neutral at forehead center, slight redness at nostril base, skin tone variation reads as natural not as blemishes",
+      "intensity_levels": {
+        "subtle": "tonal variation visible only in careful examination",
+        "moderate": "clear warm-cool variation across face — standard for all face shots",
+        "heavy": "pronounced variation, slight flush at cheeks — use for post-activity or emotional reaction context"
+      },
+      "default_intensity": "moderate",
+      "when_to_use": "Every face-visible shot. This is the single most important anchor for defeating the CGI uniform-skin problem. Diffusion video models default to perfectly even skin tone without it."
+    },
+    {
+      "id": "anchor_05",
+      "name": "fabric_texture",
+      "prompt_injection": "clothing fabric texture visible in lit areas — cotton weave or knit structure catches highlight at thread peaks and falls into micro-shadow at thread valleys, slight wear at collar or cuff edge if applicable",
+      "intensity_levels": {
+        "subtle": "fabric texture visible only at extreme close-up",
+        "moderate": "weave or knit structure clearly readable in mid-shot — standard for any clothing visible shot",
+        "heavy": "prominent textile texture, fabric weight apparent — use for close-up detail shots showing clothing"
+      },
+      "default_intensity": "moderate",
+      "when_to_use": "Any shot where clothing is visible. Required for hook shots (chest/torso visible), B-roll lifestyle shots, and CTA close. Prevents the 'painted-on clothes' look."
+    },
+    {
+      "id": "anchor_06",
+      "name": "environmental_noise",
+      "prompt_injection": "natural film grain calibrated to ambient light level — moderate grain in shadow areas, reduced grain in highlights, grain is organic and irregular not digital compression noise",
+      "intensity_levels": {
+        "subtle": "barely perceptible grain — bright natural light interior setting",
+        "moderate": "visible organic grain — standard indoor iPhone shot in moderate light",
+        "heavy": "prominent grain — low light setting, evening, or underexposed areas dominant"
+      },
+      "default_intensity": "moderate",
+      "when_to_use": "Every shot. Grain level adjusts automatically with environment: brighter scenes get subtle, darker scenes get moderate-to-heavy. This anchor prevents the over-clean digital perfection that breaks UGC authenticity."
+    },
+    {
+      "id": "anchor_07",
+      "name": "lighting_imperfection",
+      "prompt_injection": "slightly uneven lighting — one side of face receives primary light, opposite side falls 1-2 stops darker than primary, no fill light compensation visible, soft shadow edge (not hard-edged), natural light falloff not corrected",
+      "intensity_levels": {
+        "subtle": "mild shadow side — ratio approximately 2:1 light to shadow",
+        "moderate": "clear lighting direction, shadow side noticeably darker — 3:1 ratio, standard for window light",
+        "heavy": "strong lighting direction, shadow side close to silhouette — 5:1 ratio, use for dramatic or late-day light"
+      },
+      "default_intensity": "moderate",
+      "when_to_use": "Every shot. Studio lighting with three-point compensation is the primary visual marker of non-UGC content. One-directional natural light is mandatory. Shadow side must be visible."
+    },
+    {
+      "id": "anchor_08",
+      "name": "camera_artifacts",
+      "prompt_injection": "subtle lens artifacts appropriate to shot: if light source near frame edge — slight lens flare or light leak at that edge, slight chromatic aberration (colour fringe) at highest contrast edges such as hair against bright background or window frame, natural vignette darkening at frame corners",
+      "intensity_levels": {
+        "subtle": "chromatic aberration only at edges, no visible flare — standard for shots without bright light source in frame",
+        "moderate": "visible lens flare if window in frame, clear chromatic fringe at hair-to-background edge — standard for rear_cam_portrait",
+        "heavy": "prominent flare event, strong colour fringing — use sparingly, only when a bright light source is compositionally prominent"
+      },
+      "default_intensity": "subtle",
+      "when_to_use": "All shots receive corner vignette and subtle chromatic aberration. Lens flare activates when environment includes window or light source near frame edge. Do not force heavy artifacts — let environment dictate."
+    },
+    {
+      "id": "anchor_09",
+      "name": "nail_detail",
+      "prompt_injection": "natural fingernail detail visible when hands in frame — slight natural ridge texture along nail surface, natural lunula at base, slight variation in nail surface reflectivity, no visible nail product unless outfit preset specifies, natural free edge with slight translucency",
+      "intensity_levels": {
+        "subtle": "nail detail present but not in focus — visible when hand is at normal interaction distance",
+        "moderate": "nail texture and natural variation clearly visible — standard for all hands-visible shots",
+        "heavy": "extreme nail detail, every ridge and surface variation prominent — use only for close-up detail shots where hands are primary subject"
+      },
+      "default_intensity": "moderate",
+      "when_to_use": "Any shot where hands are visible. Required for problem demonstration (phone in hand), over-the-shoulder screen (typing), and close-up detail shots. Absence of nail detail is a reliable CGI tell."
+    },
+    {
+      "id": "anchor_10",
+      "name": "jewelry_physics",
+      "prompt_injection": "if jewelry present: chain necklace hangs with natural gravitational drape and slight movement, individual links showing slight tarnish variation especially at clasp area, earrings hang with weight-appropriate swing, metal surface shows micro-scratch texture from normal wear, no perfect mirror finish",
+      "intensity_levels": {
+        "subtle": "jewelry present with natural drape but minimal detail — background/secondary element",
+        "moderate": "jewelry clearly present with visible drape physics and surface variation — standard when outfit preset includes jewelry",
+        "heavy": "jewelry is compositionally prominent — detail, drape, and surface texture all fully rendered"
+      },
+      "default_intensity": "moderate",
+      "when_to_use": "Only activate when actor's active outfit preset includes jewelry. Per-actor presets: Matías casual_home: not applicable. Matías professional_casual: watch only (adapt injection for watch strap and case). Matías street_outdoor: same watch as professional_casual or none. Valentina casual_home: small studs only or none. Valentina professional_casual: chain necklace + earrings. Valentina street_outdoor: studs or none. Nicolás (all presets): not applicable — Nicolás does not wear jewelry in any current preset. Never invent jewelry not in the preset."
+    }
+  ],
+  "concatenated_injection": "visible skin pores on nose bridge and forehead with pore texture catching light at high points, one or two stray hairs breaking from hairline crossing forehead or cheek, faint blue-grey under-eye shadow texture with fine skin creasing at outer eye corner, slight natural uneven skin tone with warmer golden patches at nose and cheekbone center and cooler neutral at forehead, clothing fabric weave or knit texture visible in lit areas with slight wear at collar edge, natural organic film grain calibrated to ambient light level with moderate grain in shadows, slightly uneven lighting with one side falling 1-2 stops darker than primary light side with no fill compensation, subtle chromatic aberration at high-contrast edges and natural lens vignette at frame corners, natural fingernail ridge texture and surface variation when hands visible, jewelry with natural gravitational drape and micro-scratch wear texture if outfit preset includes jewelry",
+  "concatenated_injection_short": "skin pores visible, stray hairs present, under-eye texture visible, uneven skin tone, fabric texture detailed, natural film grain, one-sided lighting imperfection, camera artifacts at edges, nail detail if hands visible, natural physics on any jewelry",
+  "usage_rule": "Append concatenated_injection verbatim at the end of every Higgsfield/Seedance 2.0 video prompt. The short variant (concatenated_injection_short) is for NanoBanana reference-frame instructions where the <3-sentence rule of the NanoBanana skill makes the full string impractical — the short variant lists the same 10 anchors in compressed form. Never abbreviate the full string further. If a specific anchor needs intensity adjustment for a shot, note it in the Bridge Note (see ugc-creator SKILL.md → Multi-Shot Consistency Protocol) but do not remove it from the concatenated string."
+}

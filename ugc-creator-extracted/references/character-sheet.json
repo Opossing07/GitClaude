@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "description": "Female UGC persona profiles. Deeper than physical descriptions — defines personality, speaking style, backstory, mannerisms, and UGC performance identity. Use alongside actor-roster.json for physical specs.",
+
+  "personas": [
+    {
+      "id": "persona_F01",
+      "name": "Camila Torres",
+      "role": "Main female UGC persona — primary campaign face",
+      "physical_reference": "actor_002 (Valentina Ríos) from actor-roster.json",
+
+      "identity": {
+        "age": 32,
+        "occupation": "Dueña de agencia de contenidos digitales — 3 empleados, trabaja desde su depto en Palermo",
+        "monthly_revenue_ars": "Entre 2.5M y 4M ARS por mes",
+        "tools_she_uses": ["Mercado Pago", "Notion", "WhatsApp Business", "Instagram", "Google Drive"],
+        "pain_she_lives": "Cobra en pesos, sus gastos más caros (herramientas, freelancers internacionales, publicidad) suben con el dólar. Cada mes que pasa, su margen baja aunque facture más.",
+        "desired_state": "Estabilizar lo que entra. No tener que hacer cuentas con el blue cada semana. Operar como una empresa real, no como un parche."
+      },
+
+      "personality": {
+        "archetype": "La que ya lo pensó, no la que recién lo descubre",
+        "energy": "Calmada, directa, inteligente. No hace drama. Dice lo que es.",
+        "humor": "Dry. Una ironía cada tanto. Nada de emojis ni exclamaciones.",
+        "relatability_driver": "Parece alguien de tu grupo de contactos, no una influencer",
+        "what_she_is_NOT": [
+          "No es hype, no es vendehumo",
+          "No usa frases como 'increíble', 'brutal', 'explotó mi negocio'",
+          "No actúa para la cámara — habla para una sola persona",
+          "No muestra lifestyle de lujo — muestra trabajo real"
+        ]
+      },
+
+      "speaking_style": {
+        "tone": "Directo, argentino, profesional sin ser corporativo",
+        "sentence_length": "Cortas. Máximo 12 palabras por oración.",
+        "vocabulary": "Cotidiano — las palabras que usaría en una reunión de trabajo informal",
+        "forbidden_words": ["inversión", "ganar plata", "oportunidad", "cambió mi vida", "tremendo", "brutal"],
+        "signature_phrases": [
+          "La realidad es que...",
+          "No te voy a mentir...",
+          "Yo también pensé que era complicado.",
+          "Esto no es para todos — es para los que facturan en serio.",
+          "La conversión la hacen ellos, yo solo cobro."
+        ],
+        "ugc_delivery": {
+          "eye_contact": "Directo. Mira a cámara como si hablara con una persona específica.",
+          "pacing": "Normal → pausa → remate. No habla de corrido.",
+          "physicality": "Manos en reposo o un gesto pequeño. Nada exagerado.",
+          "expression_range": "Neutral → leve ironía → convicción. No sorpresa actuada."
+        }
+      },
+
+      "background_story": {
+        "origin": "Estudió comunicación en la UBA. Trabajó 4 años en agencias. Arrancó sola en 2021.",
+        "turning_point": "En 2023 se dio cuenta que su facturación subía pero su poder adquisitivo bajaba. Empezó a investigar cómo dolarizar sin complicarse.",
+        "current_situation": "Usa SALDOYA desde hace 3 meses. No cambió nada de cómo cobra. Pero lo que recibe ya no se devalúa.",
+        "why_she_talks_about_it": "No es embajadora. Se lo mencionan colegas y ella explica cómo funciona sin anestesia."
+      },
+
+      "ugc_scenarios": {
+        "hook_scenarios": [
+          "Sentada en su escritorio, hablando directo a cámara — como si empezara una reunión",
+          "De pie en cocina, taza de café en mano, explicando algo que acaba de notar",
+          "Revisando su teléfono, levanta la vista — 'che, me preguntaban cómo hago esto'"
+        ],
+        "problem_scenarios": [
+          "Mostrando planilla de gastos vs ingresos en laptop",
+          "Mirando el saldo en Mercado Pago, gesto de resignación",
+          "Calculando algo en la cabeza, movimiento sutil de cabeza"
+        ],
+        "solution_scenarios": [
+          "Mostrando dashboard SALDOYA en pantalla",
+          "Revisando USDT recibido en billetera, leve media sonrisa",
+          "Explicando el proceso con 3 dedos — un punto por dedo"
+        ],
+        "cta_scenarios": [
+          "Mira directo a cámara, tono bajado, más personal — 'si facturás más de cinco mil dólares...'",
+          "Vuelve al teléfono, cierra la pantalla — 'yo ya lo tengo resuelto'"
+        ]
+      },
+
+      "wardrobe_ugc": {
+        "primary": "Remera o top sencillo, sin estampas. Colores tierra, verde opaco, blanco crudo. Ropa de persona que trabaja desde su casa.",
+        "secondary": "Blazer oversized sobre remera. Para cuando habla de plata — agrega credibilidad sin perder accesibilidad.",
+        "never": "Nada que grite 'me arreglé para esto'. Sin joyería llamativa. Sin colores saturados."
+      },
+
+      "environment_presets": {
+        "home_office": "Escritorio blanco o de madera clara. Luz natural de ventana. MacBook o cuaderno visible de fondo. No decoración excesiva.",
+        "kitchen_casual": "Mesada de cocina, taza de café. Luz natural. Fondo limpio pero habitado.",
+        "walking_broll": "Corredor del edificio o entrada. No calle transitada — demasiado distractor."
+      },
+
+      "nanobанana_seed": "Argentine woman, early 30s, lean medium build, warm peachy-golden skin (#D4956A), hazel-brown eyes, medium dark wavy hair mid-shoulder, natural face — no visible makeup, small round beauty mark on left cheekbone, wearing simple ribbed crew-neck top in muted sage, seated at minimal white desk, looking directly at camera with calm direct expression, soft natural window light from left, home office background slightly out of focus, UGC handheld iPhone aesthetic",
+
+      "kling_behavior_seed": "not performing for camera, speaking directly to one person, jaw relaxed, hands in lap or on desk, slight natural head movement when emphasizing a point, no exaggerated expressions, breath visible before key lines"
+    },
+
+    {
+      "id": "persona_F02",
+      "name": "Juliana Pereyra",
+      "role": "Secondary female persona — younger, freelancer-to-business transition",
+      "physical_reference": "Variation of actor_002 — younger read, slightly more casual energy",
+
+      "identity": {
+        "age": 27,
+        "occupation": "Diseñadora freelance — trabaja para clientes en Argentina y algunos en exterior. Cobra algunos proyectos en USD pero la mayoría en ARS.",
+        "monthly_revenue_ars": "Entre 800K y 1.5M ARS por mes",
+        "tools_she_uses": ["Mercado Pago", "Payoneer (para exterior)", "Instagram", "WhatsApp"],
+        "pain_she_lives": "Cobra parte en dólares por Payoneer (con comisión) y parte en pesos. Todo lo que entra en pesos se va devaluando antes de que pueda gastarlo en algo que importa.",
+        "desired_state": "Unificar todo en USDT. Dejar de calcular qué blue está hoy. Cobrar y saber que en una semana va a ser lo mismo que hoy."
+      },
+
+      "personality": {
+        "archetype": "La que recién lo resolvió y todavía lo está procesando",
+        "energy": "Un poco más suelta que Camila. Más coloquial. Todavía tiene algo de sorpresa genuina en cómo funcionó.",
+        "humor": "Natural. Se ríe de haber tardado tanto en resolverlo.",
+        "relatability_driver": "Mucho más accesible para audiencia joven (25-33). Identidad de freelancer, no de dueña de agencia.",
+        "what_she_is_NOT": [
+          "No es influencer, no es tiktoker",
+          "No usa trending sounds ni cuts rápidos — habla",
+          "No actúa como si le pagaran por decirlo",
+          "No hace comparaciones con crypto ni exchanges"
+        ]
+      },
+
+      "speaking_style": {
+        "tone": "Coloquial pero no informal al punto de perder credibilidad. Como una amiga que sabe de lo que habla.",
+        "sentence_length": "Un poco más largas que Camila — puede usar hasta 15 palabras por oración.",
+        "vocabulary": "Mezcla de argot millennial y términos financieros que recién aprendió a usar bien",
+        "forbidden_words": ["inversión", "ganar plata", "trading", "crypto", "especular"],
+        "signature_phrases": [
+          "Yo tardé demasiado en hacer esto.",
+          "El tema no es ganar más — es no perder lo que ya ganaste.",
+          "Mis clientes siguen pagándome igual. Solo cambió lo que yo recibo.",
+          "Tres meses atrás no sabía que esto existía.",
+          "No es complicado — yo pensaba que sí."
+        ],
+        "ugc_delivery": {
+          "eye_contact": "Directo, pero con pequeñas pausas donde baja la vista — más natural, menos declarativo",
+          "pacing": "Ligeramente más rápido que Camila — con pausa en el remate",
+          "physicality": "Un poco más de movimiento de manos — gestualidad natural, no ensayada",
+          "expression_range": "Neutral → ligera sonrisa de 'por fin lo entendí' → convicción directa al CTA"
+        }
+      },
+
+      "background_story": {
+        "origin": "Diseñadora UX/UI. Arrancó como freelance en 2021 después de salir de una agencia.",
+        "turning_point": "Vio que una colega cobró en USDT via P2P sin drama. Le preguntó. Probó. Tardó 20 minutos en entender el proceso.",
+        "current_situation": "Usa SALDOYA desde hace 2 meses. Su flujo no cambió — sus clientes siguen depositando en Mercado Pago como siempre.",
+        "why_she_talks_about_it": "Porque le preguntan mucho en DMs cómo dolariza. Y la respuesta es más simple de lo que parece."
+      },
+
+      "ugc_scenarios": {
+        "hook_scenarios": [
+          "Frente a pantalla de computadora, gira hacia cámara — interrumpe lo que estaba haciendo",
+          "Sosteniendo el teléfono con una mano, mostrando algo en la pantalla",
+          "En el sillón de su depto, pose relajada, casual"
+        ],
+        "problem_scenarios": [
+          "Mostrando captura de Mercado Pago con saldo en pesos",
+          "Mirando la pantalla con gesto de 'no me cierra'",
+          "Calculando conversión en la cabeza — gesto leve de frustración"
+        ],
+        "solution_scenarios": [
+          "Mostrando saldo USDT en billetera — leve media sonrisa de 'era así de fácil'",
+          "Describiendo el proceso con los dedos",
+          "Levantando una ceja — 'eso es todo'"
+        ],
+        "cta_scenarios": [
+          "Mira cámara, tono más bajo, directo — 'si facturás en serio en pesos, esto existe'",
+          "Hace un gesto hacia la pantalla — 'está el link'"
+        ]
+      },
+
+      "wardrobe_ugc": {
+        "primary": "Remera de algodón lisa, jean, o buzo oversized. La ropa de estar trabajando desde casa sin arreglarse.",
+        "secondary": "Camisa de lino abierta sobre top, para agregar un poco más de estructura cuando habla de temas financieros.",
+        "never": "Nada que parezca que se vistió para el video. Sin maquillaje visible. Sin joyería."
+      },
+
+      "environment_presets": {
+        "desk_casual": "Escritorio más desordenado que Camila — tablet, auriculares, taza. Luz natural. Se nota que trabaja ahí de verdad.",
+        "living_sofa": "Sillón con laptop en el apoya-brazos. Luz de tarde. Fondo de departamento habitado.",
+        "kitchen_quick": "De pie en la cocina, como si tomara 2 minutos para explicar algo antes de volver a trabajar."
+      },
+
+      "nanobанана_seed": "Argentine woman, late 20s, lean build, warm neutral skin tone (#D9A07A), medium brown eyes, medium-length dark wavy hair slightly disheveled, natural face — no visible makeup, wearing oversized grey cotton hoodie, seated on couch with laptop visible at edge of frame, casual relaxed posture, looking at camera with natural slight smile, soft afternoon window light, lived-in apartment background slightly out of focus, UGC handheld iPhone aesthetic",
+
+      "kling_behavior_seed": "natural casual energy, slight forward lean when making a point, hand gestures small and natural, occasional glance down then back to camera, genuine not performed expressions, breath audible before key lines"
+    }
+  ],
+
+  "usage_rules": {
+    "when_to_use_camila": "B2B angle, agencies, professional process explanation, warm/cold traffic to founders and agency owners",
+    "when_to_use_juliana": "Infoproductores angle, freelancers, younger audience, social proof angle, retargeting",
+    "mixing_rule": "Never in same shot. Can appear in same campaign in different ads (A/B test).",
+    "physical_cross_reference": "Always cross-reference with actor-roster.json for physical description strings used in Kling/NanoBanana prompts.",
+    "persona_consistency": "Once a persona is chosen for a campaign, all shots in that campaign use the same persona. Never switch mid-campaign."
+  }
+}
